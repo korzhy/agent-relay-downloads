@@ -11,14 +11,14 @@
 ## How it fits your work
 
 - **Give Hydrogen a complete piece of work.** Say you’re fixing a UI bug. Hydrogen High can add a new CSV field to the import and its validation, with checks for older files, while Codex continues the UI fix. Set the delegation threshold to **Баланс** (Balance) or **Активно** (Active) so Codex considers jobs like this when it can verify the result.
-- **Choose the executor and its effort.** Relay starts with **Hydrogen High**. **Flash High** is also available. In 0.5.22, choose **Авто** (Auto) for Hydrogen to let Codex pick Low, Medium, or High for each task. The delegation threshold controls when Codex considers a handoff. Effort controls how much reasoning Hydrogen uses on that task.
+- **Choose Hydrogen’s effort.** Relay starts with **Hydrogen High**. Select a fixed effort or choose **Auto** so Codex can pick Low, Medium, or High for each new task. The delegation threshold controls when Codex considers a handoff.
 - **Run two independent tasks at once.** Optional Paired mode adds a second Windows user. Each executor gets a separate working copy, so both can work on tasks from the same repository. Codex checks each result before integrating it.
 
-![Agent Relay shows a Gemini report ready for Codex to pick up and review](images/report-ready.png)
+![Agent Relay 0.5.23 dashboard with a ready report and a button to open the originating Codex chat](images/report-ready.en.png)
 
-*A sample task in Relay 0.5.21. Gemini has finished and the report is ready for Codex.*
+*A sample report is ready in Agent Relay 0.5.23. The originating chat can pick it up for independent review.*
 
 ## Updates and help
 
-- **Update in Relay.** When the update chip appears, click **Обновить** (Update). Relay checks the download, installs it, and restarts. If a task is still running, try again when it finishes. [Manual updates](docs/guide.md#update-relay)
-- **Check what’s missing.** Open **Диагностика** (Diagnostics) from the Relay status button to check Codex, the CLI, and model access. [Troubleshooting](docs/guide.md#troubleshooting)
+- **Find updates.** Open **Settings → Updates** for the current version and a manual check. When a release is offered, choose **Update** to download, verify and install it. [Updating Relay](docs/guide.md#update-relay)
+- **Check what’s missing.** Open **Diagnostics** in the header to check Codex, Antigravity CLI and model access. [Troubleshooting](docs/guide.md#troubleshooting)
