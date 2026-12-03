@@ -6,7 +6,7 @@
 
 [Русская версия](README.ru.md) · [English guide](docs/guide.md) · [Руководство на русском](docs/guide.ru.md) · [What’s new](https://github.com/korzhy/agent-relay-downloads/releases/latest)
 
-**You can leave the Antigravity desktop app closed.** Install Antigravity CLI (`agy`) and connect a Google account with model access. Relay starts the CLI when needed. [Set up Relay and try a task](docs/guide.md#set-up-and-try-a-task) · [Verify the installer](docs/guide.md#verify-the-installer)
+Relay uses the Antigravity CLI (`agy`) to delegate tasks. For direct chat, open Antigravity Desktop and bind the chats in Relay. [Set up Relay and try a task](docs/guide.md#set-up-and-try-a-task) · [Connect the chats](docs/guide.md#connect-codex-and-antigravity-desktop) · [Verify the installer](docs/guide.md#verify-the-installer)
 
 ## How it fits your work
 
@@ -14,9 +14,10 @@
 - **Choose Hydrogen’s effort.** Relay starts with **Hydrogen High**. Select a fixed effort or choose **Auto** so Codex can pick Low, Medium, or High for each new task. The delegation threshold controls when Codex considers a handoff.
 - **Run two independent tasks at once.** Optional Paired mode adds a second Windows user. Each executor gets a separate working copy, so both can work on tasks from the same repository. Codex checks each result before integrating it.
 
-![Agent Relay 0.5.23 dashboard with a ready report and a button to open the originating Codex chat](images/report-ready.en.png)
+- **Connect your chats.** Open **Antigravity chat** in the header to choose the Antigravity and Codex chats and check message or reply delivery.
+- **Choose your language.** The app and installer support English, Russian, German, Spanish, French, Brazilian Portuguese, Simplified Chinese, and Japanese.
 
-*A sample report is ready in Agent Relay 0.5.23. The originating chat can pick it up for independent review.*
+![Agent Relay overview with shortcuts to chat connection, accounts, settings, and history](images/overview.en.png)
 
 ## Updates and help
 

@@ -51,7 +51,18 @@ The selection applies to new tasks. The threshold decides when Codex considers a
 
 ## Language and theme
 
-Open **Settings → Appearance and language**. The light, dark and Windows themes apply immediately. To switch between English, Russian and the Windows language, choose **Change language → Save and restart**.
+Open **Settings → Appearance and language**. The light, dark and Windows themes apply immediately. Choose **Change language → Save and restart** to use the Windows display language or one of the eight supported languages: English, Russian, German, Spanish, French, Brazilian Portuguese, Simplified Chinese, and Japanese.
+
+![Display language choices in Agent Relay](../images/language.en.png)
+
+## Connect Codex and Antigravity Desktop
+
+1. Open both desktop apps. In Relay, click **Antigravity chat** in the header and connect Antigravity.
+2. Select your Antigravity chat. Search by name, chat link, or full ID. For messages back to Codex, select the Codex chat in the same window.
+3. Ask the agent to pass a report or ask Codex to do a specific task. Relay can attach the original user request separately from the report. Ask for a reply when you want the answer to return to Antigravity.
+4. Check **Last message** in Relay. Queue acceptance means the app accepted the request for delivery. The receipt confirms when the message or reply appears in the destination chat.
+
+![The Antigravity and Codex chat selection and last-message receipt in Relay](../images/chat.en.png)
 
 ## Paired mode and local data
 
@@ -61,8 +72,6 @@ Open **Settings → Appearance and language**. The light, dark and Windows theme
 ## Update Relay
 
 Open **Settings → Updates** to see your version and choose **Check for updates**. Manual checks work with background checks off and only retrieve release information. When a release is offered, click **Update** in Settings or on the main screen to download, verify and install it. If Relay reports an active task, click again after it finishes.
-
-![Settings in Agent Relay 0.5.23 showing appearance, language and update controls](../images/settings.en.png)
 
 For a manual update, run the verified latest installer under the same Windows user. This also works for builds through 0.5.4, which use an older update location. If you use Paired mode, update both profiles to the same build. Start a new Codex chat after updating or repairing the integration so it loads the refreshed instructions.
 
