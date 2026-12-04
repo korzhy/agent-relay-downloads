@@ -1,6 +1,6 @@
-# Agent Relay Quick Start Guide (`v0.5.27`)
+# Agent Relay Quick Start Guide
 
-[Visual Showcase (GitHub Pages)](https://korzhy.github.io/agent-relay-downloads/) · [English README](../README.md) · [Русская версия (guide.ru.md)](guide.ru.md) · [v0.5.27 Release](https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27)
+[Showcase](https://korzhy.github.io/agent-relay-downloads/) · [English README](../README.md) · [Русская версия](guide.ru.md) · [Latest release](https://github.com/korzhy/agent-relay-downloads/releases/latest)
 
 > All screenshots below use a synthetic sample profile (`Primary PRO`, `primary@example.com`) — zero real accounts or emails are shown.
 
@@ -17,7 +17,7 @@
 
 ## Verify the installer
 
-1. Download both `AgentRelaySetup-x64.exe` and `AgentRelaySetup-x64.exe.sha256` from the [v0.5.27 Release](https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27).
+1. Download both `AgentRelaySetup-x64.exe` and `AgentRelaySetup-x64.exe.sha256` from the [same release](https://github.com/korzhy/agent-relay-downloads/releases/latest).
 2. In PowerShell inside the download folder, verify that the downloaded file matches the checksum published in the release:
 
 ```powershell
@@ -36,12 +36,12 @@ if ($expected -match '\A[0-9a-f]{64}\z' -and $actual -eq $expected) {
 
 ## First launch & accounts
 
-When you open Agent Relay for the first time, the simplified **Home** screen shows two entry actions side by side:
+On your first visit to **Home**, choose the action for the workflow you want:
 
-- **Connect Antigravity** under **Chat bridge**
-- **Add account** under **Delegation**
+- **Connect Antigravity** to exchange messages between Codex and Antigravity Desktop.
+- **Add account** to run background tasks with Gemini.
 
-![Agent Relay 0.5.27 first launch](../images/first-run.en.png)
+![Agent Relay 0.5.28 first launch](../images/first-run.en.png)
 
 Open **Add account** (or **Manage accounts**) to configure Google accounts with an eligible **PRO or ULTRA** plan for background `agy` runs:
 
@@ -98,7 +98,7 @@ Open **Settings** from the header to configure:
 - **Theme:** instant **System**, **Light**, or **Dark** appearance without restarting.
 - **Language:** 8 built-in UI & installer languages plus **Windows default**.
 - **Persistent zoom (`0.5.27`):** Press `Ctrl +`, `Ctrl -`, or `Ctrl 0` anywhere in Relay to scale windows comfortably; your zoom level persists across launches.
-- **Updates:** inspect the installed version (`0.5.27`) and check for SHA-256 verified updates from `korzhy/agent-relay-downloads`.
+- **Updates:** inspect the installed version and check for SHA-256 verified updates from `korzhy/agent-relay-downloads`.
 
 ![Agent Relay 0.5.27 Settings screen in Light theme](../images/settings.en.png)
 ![Language selector showing 8 built-in languages plus Windows default](../images/language.en.png)

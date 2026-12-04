@@ -1,6 +1,6 @@
-# Руководство по быстрому старту Agent Relay (`v0.5.27`)
+# Быстрый старт Agent Relay
 
-[Визуальная витрина (GitHub Pages)](https://korzhy.github.io/agent-relay-downloads/ru/) · [Русский README](../README.ru.md) · [English version (guide.md)](guide.md) · [Релиз v0.5.27](https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27)
+[Витрина](https://korzhy.github.io/agent-relay-downloads/ru/) · [Русский README](../README.ru.md) · [English version](guide.md) · [Последний релиз](https://github.com/korzhy/agent-relay-downloads/releases/latest)
 
 > На всех скриншотах используется синтетический тестовый профиль (`Основной PRO`, `primary@example.com`) — реальные аккаунты и почта не показываются.
 
@@ -17,7 +17,7 @@
 
 ## Проверка установщика
 
-1. Скачайте `AgentRelaySetup-x64.exe` и файл `AgentRelaySetup-x64.exe.sha256` со страницы [Релиз v0.5.27](https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27).
+1. Скачайте `AgentRelaySetup-x64.exe` и `AgentRelaySetup-x64.exe.sha256` со страницы [одного и того же релиза](https://github.com/korzhy/agent-relay-downloads/releases/latest).
 2. Откройте PowerShell в папке загрузки и сверьте скачанный файл с контрольной суммой, опубликованной в релизе:
 
 ```powershell
@@ -36,12 +36,12 @@ if ($expected -match '\A[0-9a-f]{64}\z' -and $actual -eq $expected) {
 
 ## Первый запуск и аккаунты
 
-При первом открытии чистый **Главный экран** сразу предлагает две понятные точки входа:
+При первом запуске выберите действие для нужного сценария:
 
-- **Подключить Antigravity** в карточке **Связь чатов**
-- **Добавить аккаунт** в карточке **Делегирование**
+- **Подключить Antigravity**, чтобы обмениваться сообщениями между Codex и Antigravity Desktop.
+- **Добавить аккаунт**, чтобы запускать фоновые задачи Gemini.
 
-![Первый запуск Agent Relay 0.5.27](../images/first-run.ru.png)
+![Первый запуск Agent Relay 0.5.28](../images/first-run.ru.png)
 
 Нажмите **Добавить аккаунт** (или **Управление аккаунтами**), чтобы подключить аккаунты Google с подходящей подпиской **PRO или ULTRA** для фоновых запусков `agy`:
 
@@ -98,7 +98,7 @@ if ($expected -match '\A[0-9a-f]{64}\z' -and $actual -eq $expected) {
 - **Тема:** мгновенное переключение **Системной**, **Светлой** и **Тёмной** тем без перезапуска.
 - **Язык:** 8 встроенных языков интерфейса и установщика плюс вариант **По умолчанию Windows**.
 - **Сохраняемый масштаб (`0.5.27`):** нажимайте `Ctrl +`, `Ctrl -` и `Ctrl 0` в любом окне Relay — выбранный масштаб сохраняется между запусками.
-- **Обновления:** просмотр текущей версии (`0.5.27`) и проверка обновлений из `korzhy/agent-relay-downloads` со сверкой SHA-256.
+- **Обновления:** просмотр установленной версии и проверка обновлений из `korzhy/agent-relay-downloads` со сверкой SHA-256.
 
 ![Экран Настройки Agent Relay 0.5.27 в светлой теме](../images/settings.ru.png)
 ![Список языков интерфейса — 8 языков и вариант По умолчанию Windows](../images/language.ru.png)

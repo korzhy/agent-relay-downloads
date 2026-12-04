@@ -3,214 +3,172 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent Relay — Фоновое делегирование Gemini и прямой мост чатов Codex ⇄ Antigravity</title>
-  <meta name="description" content="Локальный Windows-помощник для Codex: поручает проверяемые задачи Gemini (agy) в фоне с авторотацией аккаунтов по квоте и напрямую связывает открытые чаты Codex и Antigravity Desktop.">
+  <title>Agent Relay для Windows</title>
+  <meta name="description" content="Поручайте задачи Gemini из Codex или связывайте открытые чаты Codex и Antigravity Desktop.">
   <link rel="icon" href="../assets/agent-relay.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./">
-        <img src="../assets/agent-relay.svg" alt="Иконка Agent Relay">
+      <a class="brand" href="index.html">
+        <img src="../assets/agent-relay.svg" alt="" width="34" height="34">
         <span>Agent Relay</span>
       </a>
-      <nav class="nav-links" aria-label="Основная навигация">
-        <a class="nav-link" href="#workflows">Сценарии</a>
-        <a class="nav-link" href="#whats-new">В 0.5.27</a>
-        <a class="nav-link" href="#control">Контроль и данные</a>
-        <a class="nav-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md">Руководство ↗</a>
-        <a class="nav-link" href="https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27">Релиз v0.5.27 ↗</a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#workflows">Сценарии</a>
+        <a href="#screens">Скриншоты</a>
+        <a href="#control">Данные</a>
       </nav>
       <div class="header-right">
         <div class="lang-switch" role="group" aria-label="Язык">
-          <a href="../">EN</a>
-          <a class="active" href="./">RU</a>
+          <a lang="en" href="../index.html">EN</a>
+          <a lang="ru" href="index.html" aria-current="page">RU</a>
         </div>
-        <a class="btn btn-primary btn-sm" href="https://github.com/korzhy/agent-relay-downloads/releases/download/v0.5.27/AgentRelaySetup-x64.exe">Скачать</a>
+        <a class="header-download" href="#install">Скачать <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Windows 10/11 x64 · Без прав админа · v0.5.27</span>
-          </div>
-          <h1>Отдельные задачи — в фон Gemini. Контроль и код — в ваших руках.</h1>
-          <p class="hero-sub">
-            Локальный Windows-помощник для Codex: поручает проверяемые подзадачи <code>agy</code> в фоне с авторотацией аккаунтов по квоте и напрямую связывает открытые чаты Codex и Antigravity Desktop. Готовый отчёт возвращается в Codex как повод для независимой проверки.
-          </p>
+        <div class="hero-copy">
+          <p class="platform">Windows 10/11 x64</p>
+          <h1 id="hero-title">Делегируйте задачи Gemini из Codex</h1>
+          <p class="hero-sub">Продолжайте работу в Codex, пока Gemini выполняет подзадачу в фоне. Relay также связывает открытые чаты Codex и Antigravity Desktop.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/korzhy/agent-relay-downloads/releases/download/v0.5.27/AgentRelaySetup-x64.exe">Скачать v0.5.27 (.exe)</a>
-            <a class="btn btn-secondary" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md#проверка-установщика">Быстрый старт и SHA-256 →</a>
-            <a class="btn btn-ghost" href="https://github.com/korzhy/agent-relay-downloads/blob/main/README.ru.md">Репозиторий GitHub ↗</a>
-          </div>
-          <div class="hero-meta">
-            <span>.NET 8 в комплекте</span>
-            <span>Установка под текущим пользователем</span>
-            <span>8 языков интерфейса</span>
-            <span>Масштаб Ctrl +/-</span>
+            <a class="download" href="https://github.com/korzhy/agent-relay-downloads/releases/latest/download/AgentRelaySetup-x64.exe">Скачать для Windows <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md">Быстрый старт <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
+        <figure class="hero-preview">
+          <button class="hero-shot" type="button" data-zoomable aria-label="Увеличить скриншот: Отчёт Agent Relay со статусом «Отчёт готов» и кнопкой «Открыть чат Codex»">
+            <span class="shot-bar" aria-hidden="true"><span>Задачи и отчёты</span><span>Увеличить ↗</span></span>
+            <span class="hero-crop"><img src="../assets/report-ready.ru.png" width="1046" height="653" alt="Отчёт Agent Relay со статусом «Отчёт готов» и кнопкой «Открыть чат Codex»"></span>
+          </button>
+          <figcaption class="flow">
+            <span>Codex</span><span aria-hidden="true">→</span>
+            <span>Gemini</span><span aria-hidden="true">→</span>
+            <span class="flow-result">Проверка в Codex</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="workflows" aria-labelledby="workflows-title">
+      <div class="container">
+        <h2 id="workflows-title">Как это работает</h2>
+        <article class="workflow">
+          <div class="workflow-copy">
+            <h3>Задачи в фоне</h3>
+            <p>Поручите Gemini отдельную правку, например обновление тестовых данных в нескольких файлах. Когда отчёт готов, исходный чат Codex может забрать его и проверить изменения.</p>
+            <p class="requirements">Нужны Codex CLI и вход в аккаунт agy с подходящей подпиской Pro или Ultra. Antigravity Desktop можно оставить закрытым.</p>
+            <a class="text-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md#настройка-и-первая-задача">Попробовать первую задачу <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="workflow-shot" type="button" data-zoomable aria-label="Увеличить скриншот: Отчёт Agent Relay со статусом «Отчёт готов» и кнопкой «Открыть чат Codex»">
+            <img src="../assets/report-ready.ru.png" width="1046" height="653" alt="Отчёт Agent Relay со статусом «Отчёт готов» и кнопкой «Открыть чат Codex»">
+          </button>
+        </article>
+        <article class="workflow workflow-reverse">
+          <div class="workflow-copy">
+            <h3>Связь чатов</h3>
+            <p>Свяжите чат Codex с чатом Antigravity Desktop. Relay проверит историю чата получателя и подтвердит доставку. Длинные ответы Codex можно передавать в виде локальных Markdown-файлов.</p>
+            <p class="requirements">Нужны Codex CLI и открытый Antigravity Desktop.</p>
+            <a class="text-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md#связь-codex-и-antigravity-desktop">Настроить связь чатов <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="workflow-shot" type="button" data-zoomable aria-label="Увеличить скриншот: Настройка связи чатов Agent Relay и подтверждение доставки сообщения">
+            <img src="../assets/chat.ru.png" width="1046" height="653" alt="Настройка связи чатов Agent Relay и подтверждение доставки сообщения" loading="lazy">
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-offset" id="screens" aria-labelledby="screens-title">
+      <div class="container gallery-grid">
+        <div class="section-title">
+          <h2 id="screens-title">Экраны приложения</h2>
+        </div>
         <div class="stage-card" data-stage>
           <div class="stage-tabs" role="tablist" aria-label="Экраны программы">
             <button class="stage-tab active" type="button" role="tab" aria-selected="true"
                     data-shot="../assets/overview.ru.png"
-                    data-caption="Главная (v0.5.27): Связь чатов, Делегирование, точка работы Hydrogen и счётчик отчётов к проверке."
-                    data-alt="Главный экран Agent Relay 0.5.27 со связью чатов, делегированием и очередью проверки в шапке">Главная</button>
+                    data-caption="Связь чатов и настройки делегирования."
+                    data-alt="Главный экран Agent Relay 0.5.27 со связью чатов, делегированием и очередью проверки в шапке" id="shot-tab-0" aria-controls="shot-panel">Главная</button>
             <button class="stage-tab" type="button" role="tab" aria-selected="false"
                     data-shot="../assets/first-run.ru.png"
-                    data-caption="Первый запуск: явные кнопки «Подключить Antigravity» и «Добавить аккаунт»."
-                    data-alt="Первый запуск Agent Relay 0.5.27 с кнопками подключения Antigravity и добавления аккаунта">Первый запуск</button>
+                    data-caption="Подключите Antigravity или добавьте аккаунт Google."
+                    data-alt="Первый запуск Agent Relay 0.5.28 с подсказками для подключения Antigravity и добавления аккаунта" id="shot-tab-1" aria-controls="shot-panel">Первый запуск</button>
             <button class="stage-tab" type="button" role="tab" aria-selected="false"
                     data-shot="../assets/report-ready.ru.png"
-                    data-caption="Задачи и отчёты: 5 этапов выполнения — Готов к независимой проверке в Codex."
-                    data-alt="Экран Задачи и отчёты Agent Relay 0.5.27 — Готов к независимой проверке в Codex">Отчёт готов</button>
+                    data-caption="Отчёт готов к проверке в Codex."
+                    data-alt="Экран Задачи и отчёты Agent Relay 0.5.27 — Готов к независимой проверке в Codex" id="shot-tab-2" aria-controls="shot-panel">Отчёт</button>
             <button class="stage-tab" type="button" role="tab" aria-selected="false"
                     data-shot="../assets/chat.ru.png"
-                    data-caption="Встроенная настройка моста на Главной: единый поиск чатов и квитанция доставки."
-                    data-alt="Встроенный редактор связи чатов Antigravity и Codex в Agent Relay 0.5.27 с подтверждённой доставкой">Связь чатов</button>
+                    data-caption="Выберите чаты и проверьте доставку сообщения."
+                    data-alt="Встроенный редактор связи чатов Antigravity и Codex в Agent Relay 0.5.27 с подтверждённой доставкой" id="shot-tab-3" aria-controls="shot-panel">Связь чатов</button>
             <button class="stage-tab" type="button" role="tab" aria-selected="false"
                     data-shot="../assets/accounts.ru.png"
-                    data-caption="Управляемые аккаунты Gemini: вход через браузер и квота 5ч/7д (тестовый профиль)."
-                    data-alt="Окно аккаунтов Gemini в Agent Relay 0.5.27 с индикаторами квоты 5ч и 7д">Аккаунты</button>
+                    data-caption="Аккаунты Google и последние замеры квот."
+                    data-alt="Окно аккаунтов Gemini в Agent Relay 0.5.27 с индикаторами квоты 5ч и 7д" id="shot-tab-4" aria-controls="shot-panel">Аккаунты</button>
             <button class="stage-tab" type="button" role="tab" aria-selected="false"
                     data-shot="../assets/settings.ru.png"
-                    data-caption="Настройки: Обычный/Парный режим, Светлая/Тёмная тема, 8 языков и сверка обновлений."
-                    data-alt="Экран настроек Agent Relay 0.5.27 в светлой теме">Настройки</button>
+                    data-caption="Режим работы, оформление, язык и обновления."
+                    data-alt="Экран настроек Agent Relay 0.5.27 в светлой теме" id="shot-tab-5" aria-controls="shot-panel">Настройки</button>
           </div>
-          <button class="stage-frame" type="button" data-zoomable data-zoom-prefix="Увеличить скриншот"
-                  aria-label="Увеличить скриншот: Главный экран Agent Relay 0.5.27 со связью чатов, делегированием и очередью проверки в шапке"
-                  title="Нажмите или нажмите Enter, чтобы увеличить">
-            <img data-stage-img src="../assets/overview.ru.png" alt="Главный экран Agent Relay 0.5.27 со связью чатов, делегированием и очередью проверки в шапке">
-          </button>
-          <div class="stage-caption">
-            <span data-stage-caption>Главная (v0.5.27): Связь чатов, Делегирование, точка работы Hydrogen и счётчик отчётов к проверке.</span>
-            <span>Синтетический тестовый профиль · Клик для увеличения</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="workflows">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Два сценария работы</div>
-          <h2>Фоновое делегирование или прямой мост открытых чатов</h2>
-          <p>Используйте сценарии по отдельности или вместе — оба вынесены прямо на Главную без лишнего шума.</p>
-        </div>
-
-        <div class="two-col">
-          <article class="workflow-card">
-            <span class="workflow-badge">1 · Фоновая задача (Codex → agy)</span>
-            <h3>Отдельные подзадачи выполняются в фоне, пока вы в Codex</h3>
-            <p>
-              Пока вы работаете над основной задачей в Codex, Relay запускает <code>agy</code> в фоне (окно Antigravity Desktop можно вообще не открывать) и ведёт попытку через 5 этапов до готового отчёта.
-            </p>
-            <ul class="workflow-list">
-              <li><strong>Порог и усилие Hydrogen:</strong> «Выкл. / Точечно / Баланс / Активно» на Главной; режим <code>Auto</code> выбирает Low, Medium или High под задачу, а <code>XHigh</code> доступен как явный выбор (нужна подписка PRO или ULTRA).</li>
-              <li><strong>Обновление квоты при старте:</strong> в окне показан последний замер <code>5ч</code>/<code>7д</code> с отметкой времени; перед запуском Relay обновляет данные активного аккаунта и при необходимости проверяет резервные.</li>
-              <li><strong>Готов к независимой проверке в Codex:</strong> «Отчёт готов» означает, что отчёт доступен для проверки, но diff и тесты по-прежнему проверяет Codex; кнопка «Открыть чат Codex» доступна, когда известен исходный чат.</li>
-            </ul>
-            <a class="card-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md#настройка-и-первая-задача">Настроить и провести первую задачу →</a>
-            <button class="workflow-shot" type="button" data-zoomable aria-label="Увеличить скриншот: Экран Задачи и отчёты — Готов к независимой проверке в Codex" title="Нажмите или нажмите Enter, чтобы увеличить">
-              <img src="../assets/report-ready.ru.png" alt="Экран Задачи и отчёты — Готов к независимой проверке в Codex">
+          <div id="shot-panel" role="tabpanel" aria-labelledby="shot-tab-0">
+            <button class="stage-frame" type="button" data-zoomable data-zoom-prefix="Увеличить скриншот"
+                    aria-label="Увеличить скриншот: Главный экран Agent Relay 0.5.27 со связью чатов, делегированием и очередью проверки в шапке"
+                    title="Нажмите или нажмите Enter, чтобы увеличить">
+              <img data-stage-img src="../assets/overview.ru.png" alt="Главный экран Agent Relay 0.5.27 со связью чатов, делегированием и очередью проверки в шапке">
             </button>
-          </article>
-
-          <article class="workflow-card">
-            <span class="workflow-badge">2 · Прямой мост чатов (Codex ⇄ Antigravity)</span>
-            <h3>Прямой обмен между двумя открытыми диалогами</h3>
-            <p>
-              Когда фоновый запуск не нужен, а хочется быстро связать уже открытые чаты Codex и Antigravity Desktop без ручного копирования промптов и отчётов.
-            </p>
-            <ul class="workflow-list">
-              <li><strong>Настройка прямо на Главной:</strong> одной привязки Antigravity хватает для <code>Codex → Antigravity</code>; для <code>Antigravity → Codex</code> и ответов нужен также чат Codex. Работают <code>codex app-server</code> и компонент Relay внутри Antigravity Desktop.</li>
-              <li><strong>Честные квитанции:</strong> «Доставка подтверждена» означает, что сообщение реально найдено в истории целевого чата.</li>
-              <li><strong>Длинные ответы целиком:</strong> начиная с 0.5.26, если ответ Codex превышает лимит, Relay сохраняет текст в локальный Markdown и передаёт путь к файлу, который открывается на том же ПК.</li>
-            </ul>
-            <a class="card-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md#связь-codex-и-antigravity-desktop">Связать Codex и Antigravity Desktop →</a>
-            <button class="workflow-shot" type="button" data-zoomable aria-label="Увеличить скриншот: Встроенная настройка связи чатов Antigravity и Codex на Главной и квитанция доставки" title="Нажмите или нажмите Enter, чтобы увеличить">
-              <img src="../assets/chat.ru.png" alt="Встроенная настройка связи чатов Antigravity и Codex на Главной и квитанция доставки">
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="whats-new">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Обновления версии 0.5.27</div>
-          <h2>Свободная Главная, браузерный вход и масштабирование</h2>
-          <p>Развитие 0.5.26 (длинные ответы в Markdown): в 0.5.27 добавлены восстановление неопределённой доставки, понятные предупреждения и спокойная Главная.</p>
-        </div>
-        <div class="four-grid">
-          <div class="mini-card">
-            <h3>3 постоянных пункта шапки и чистая Главная</h3>
-            <p>Наверху три постоянных раздела (плюс отдельное действие при наличии обновления). На «Задачи и отчёты» точка показывает работу Hydrogen, а число — сколько отчётов ждёт проверки.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Браузерный вход в аккаунты</h3>
-            <p>Кнопка «Добавить аккаунт» запускает браузерный вход через <code>agy</code> (если установленный CLI поддерживает этот режим), а «Добавить с кодом» вынесено отдельно.</p>
-          </div>
-          <div class="mini-card">
-            <h3>Масштаб Ctrl +/- с сохранением</h3>
-            <p>Удобно меняйте масштаб всех окон Relay сочетаниями <code>Ctrl +</code>, <code>Ctrl -</code> и <code>Ctrl 0</code> — настройка сохраняется.</p>
-          </div>
-          <div class="mini-card">
-            <h3>8 языков и 3 темы оформления</h3>
-            <p>Системная, Светлая и Тёмная темы без перезапуска и перевод интерфейса и установщика на 8 языков из коробки.</p>
+            <div class="stage-caption">
+              <span data-stage-caption>Связь чатов и настройки делегирования.</span>
+              <span>Демонстрационные данные</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="control">
+    <section class="section" id="control" aria-labelledby="data-title">
       <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Контроль и границы данных</div>
-          <h2>Прозрачная локальная координация без своего облака</h2>
-          <p>Честно о том, что хранится на вашем ПК, что уходит провайдерам моделей и кто принимает решение о коде.</p>
-        </div>
-
-        <div class="trust-grid">
-          <div class="trust-card">
-            <h3>Доверие к папке и решение за Codex</h3>
-            <p>Доверие к папке необходимо до запуска <code>agy</code> (может быть уже выдано через Auto-approve). Итоговый diff и тесты проверяет Codex. Сторону Codex обслуживает <code>codex app-server</code> без отдельного консольного окна, сторону Antigravity — компонент Relay внутри Antigravity Desktop.</p>
-          </div>
-          <div class="trust-card">
-            <h3>Границы локальности</h3>
-            <p>У Relay нет собственного облачного бэкенда и сервера телеметрии: локальная диагностика и настройки хранятся в <code>%LOCALAPPDATA%\AgentRelay</code>, материалы задачи — в <code>.agent-relay</code>, токены Google — в Диспетчере учётных данных Windows. Сообщения из связанных чатов и читаемые <code>agy</code> файлы могут обрабатываться провайдерами моделей по мере использования.</p>
-          </div>
-          <div class="trust-card">
-            <h3>Обновление квоты и авторотация</h3>
-            <p>В интерфейсе отображается последний снятый замер квоты <code>5ч</code>/<code>7д</code> с временем проверки. Перед стартом Relay обновляет данные активного аккаунта и при необходимости проверяет резервные в рамках бюджета попытки.</p>
-          </div>
-          <div class="trust-card">
-            <h3>Сверка SHA-256 при скачивании и обновлении</h3>
-            <p>Установщик пока без цифровой подписи издателя (возможно предупреждение SmartScreen). Каждый релиз сопровождается <code>.sha256</code>, а встроенное обновление сверяет хеш дважды — после загрузки и перед запуском.</p>
-          </div>
+        <h2 id="data-title">Данные и доступ</h2>
+        <div class="data-grid">
+          <div><h3>Доступ к проекту</h3><p>Для фонового запуска требуется доверие к папке проекта. Codex проверяет изменения и решает, что принять.</p></div>
+          <div><h3>На вашем компьютере</h3><p>Relay хранит материалы задач и диагностику локально. Токены входа Google хранятся в Диспетчере учётных данных Windows.</p></div>
+          <div><h3>Провайдеры моделей</h3><p>У Relay нет собственного облака и сервера телеметрии. Запросы, прочитанные agy файлы и сообщения из связанных чатов могут обрабатываться провайдерами моделей.</p></div>
+          <div><h3>Квоты аккаунтов</h3><p>Перед запуском Relay обновляет квоту активного аккаунта и при необходимости проверяет подходящие резервные аккаунты.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cta-panel">
-          <div>
-            <h2>Готовы попробовать Agent Relay 0.5.27?</h2>
-            <p>Установка под текущим пользователем Windows x64, .NET 8 уже внутри. Сверьте SHA-256 и пройдите быстрый старт за 5 минут.</p>
+    <section class="section release-section" id="whats-new" aria-labelledby="release-title">
+      <div class="container release-grid">
+        <div class="section-title">
+          <h2 id="release-title">Что нового в 0.5.28</h2>
+          <a class="text-link" href="https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.28">Заметки к релизу на GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="release-list">
+          <li>Подсказки при первом запуске поясняют, где связать чаты и где настроить фоновые задачи.</li>
+          <li>У кнопки добавления аккаунта остались один статус и короткое пояснение.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-offset" id="install" aria-labelledby="install-title">
+      <div class="container install-grid">
+        <div class="section-title">
+          <h2 id="install-title">Установка Agent Relay</h2>
+          <p>Установка для текущего пользователя Windows. .NET 8 в комплекте, права администратора не нужны.</p>
+        </div>
+        <div>
+          <div class="hero-actions">
+            <a class="download" href="https://github.com/korzhy/agent-relay-downloads/releases/latest/download/AgentRelaySetup-x64.exe">Скачать для Windows <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md#проверка-установщика">Проверить установщик (SHA-256) <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="https://github.com/korzhy/agent-relay-downloads/releases/download/v0.5.27/AgentRelaySetup-x64.exe">Скачать AgentRelaySetup-x64.exe</a>
-            <a class="btn btn-secondary" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md">Открыть руководство</a>
-          </div>
+          <p class="requirements">Установщик без цифровой подписи. Windows SmartScreen может показать предупреждение.</p>
         </div>
       </div>
     </section>
@@ -218,14 +176,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Agent Relay · Windows 10/11 x64 · Локальный координатор для Codex и Gemini</span>
-      <div class="footer-links">
-        <a href="https://github.com/korzhy/agent-relay-downloads/blob/main/README.ru.md">Репозиторий</a>
-        <a href="https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27">Релиз v0.5.27</a>
-        <a href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md">Руководство (RU)</a>
-        <a href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.md">English Guide</a>
-        <a href="../">English version</a>
-      </div>
+      <span>Agent Relay</span>
+      <a href="https://github.com/korzhy/agent-relay-downloads">Репозиторий GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 
@@ -233,12 +185,11 @@
     <div class="lightbox-inner">
       <div class="lightbox-bar">
         <span id="lightbox-caption"></span>
-        <button class="lightbox-close" id="lightbox-close" type="button">Закрыть (Esc)</button>
+        <button class="lightbox-close" id="lightbox-close" type="button">Закрыть <span aria-hidden="true">×</span></button>
       </div>
-      <img id="lightbox-img" src="" alt="">
+      <img id="lightbox-img" src="../assets/report-ready.ru.png" alt="">
     </div>
   </div>
-
   <script src="../app.js"></script>
 </body>
 </html>

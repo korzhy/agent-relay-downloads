@@ -4,6 +4,7 @@
     const img = stage.querySelector("[data-stage-img]");
     const caption = stage.querySelector("[data-stage-caption]");
     const stageBtn = stage.querySelector("[data-zoomable]");
+    const panel = stage.querySelector('[role="tabpanel"]');
     const tabs = Array.from(stage.querySelectorAll("[data-shot]"));
 
     const activateTab = (tab, moveFocus = false) => {
@@ -24,6 +25,9 @@
       }
       if (caption) {
         caption.textContent = tab.dataset.caption || "";
+      }
+      if (panel) {
+        panel.setAttribute("aria-labelledby", tab.id);
       }
       if (moveFocus) tab.focus();
     };
