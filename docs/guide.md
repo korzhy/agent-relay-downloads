@@ -1,19 +1,24 @@
-# Agent Relay quick start
+# Agent Relay Quick Start Guide (`v0.5.27`)
 
-[Overview](../README.md) · [Руководство на русском](guide.ru.md) · [Latest release](https://github.com/korzhy/agent-relay-downloads/releases/latest)
+[Visual Showcase (GitHub Pages)](https://korzhy.github.io/agent-relay-downloads/) · [English README](../README.md) · [Русская версия (guide.ru.md)](guide.ru.md) · [v0.5.27 Release](https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27)
 
-## Before you install
+> All screenshots below use a synthetic sample profile (`Primary PRO`, `primary@example.com`) — zero real accounts or emails are shown.
 
-- **Windows 10 or 11, x64.** The Relay installer bundles .NET and installs per user without administrator rights.
-- **Codex on Windows.** Sign in to the OpenAI desktop app and open Codex. Start your first task from a chat in your project. [OpenAI’s Windows setup guide](https://learn.chatgpt.com/docs/windows/windows-app#download-the-chatgpt-desktop-app)
-- **Antigravity CLI (`agy`).** Install it under the same Windows user with a Google account that has model access and available quota. For CLI delegation, you can leave the Antigravity Desktop window closed. [Google’s Antigravity CLI setup](https://antigravity.google/docs/getting-started?tab=cli)
-- **A practice repository.** Use a disposable Git repository for your first run so you can inspect and discard trial changes safely.
+---
+
+## Requirements
+
+- **OS:** Windows 10 / 11 x64
+- **Installer:** `AgentRelaySetup-x64.exe` (per-user install, `.NET 8` bundled, no administrator rights required)
+- **By workflow:** `codex` CLI is used by both workflows; **Direct chat bridge** additionally connects to a running **Antigravity Desktop** instance, while **Background delegation** launches signed-in `agy` accounts with an eligible Google **PRO or ULTRA** plan
+- **SmartScreen note:** The installer is currently unsigned, so Windows SmartScreen may ask for confirmation before running. Always verify the `.sha256` checksum below before running a downloaded installer.
+
+---
 
 ## Verify the installer
 
-Open the [latest release](https://github.com/korzhy/agent-relay-downloads/releases/latest) and download both `AgentRelaySetup-x64.exe` and `AgentRelaySetup-x64.exe.sha256` from the same release (or use the [direct installer download](https://github.com/korzhy/agent-relay-downloads/releases/latest/download/AgentRelaySetup-x64.exe)).
-
-In File Explorer, open the folder containing both files, type `powershell` in the address bar, press Enter, and run:
+1. Download both `AgentRelaySetup-x64.exe` and `AgentRelaySetup-x64.exe.sha256` from the [v0.5.27 Release](https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27).
+2. In PowerShell inside the download folder, verify that the downloaded file matches the checksum published in the release:
 
 ```powershell
 $expected = ((Get-Content -LiteralPath '.\AgentRelaySetup-x64.exe.sha256' -Raw).Trim() -split '\s+')[0]
@@ -25,68 +30,82 @@ if ($expected -match '\A[0-9a-f]{64}\z' -and $actual -eq $expected) {
 }
 ```
 
-The installer currently has no Windows publisher signature, so Windows or SmartScreen may show an unknown-publisher prompt. A matching SHA-256 confirms the file matches the checksum published on GitHub, though it does not replace a code-signing certificate.
+3. Run `AgentRelaySetup-x64.exe` only after seeing `SHA-256 matches`. Setup supports all 8 built-in languages; built-in updates in **Settings → Updates** verify SHA-256 both upon download and again right before launching the update installer.
+
+---
+
+## First launch & accounts
+
+When you open Agent Relay for the first time, the simplified **Home** screen shows two entry actions side by side:
+
+- **Connect Antigravity** under **Chat bridge**
+- **Add account** under **Delegation**
+
+![Agent Relay 0.5.27 first launch](../images/first-run.en.png)
+
+Open **Add account** (or **Manage accounts**) to configure Google accounts with an eligible **PRO or ULTRA** plan for background `agy` runs:
+
+- **Browser sign-in vs. code option:** **Add account** launches browser authentication through `agy` when supported by your installed `agy` CLI; **Add with code** is available as a separate fallback option.
+- **Quota snapshots & live pre-launch check (`5h` / `7d`):** Each managed account displays its latest measured `5h` and `7d` quota snapshot with timestamp. Right before launching a delegated run, Relay refreshes quota data for the active account and checks eligible backups within the retry budget if needed.
+
+![Managed Gemini accounts with 5h/7d quotas](../images/accounts.en.png)
+
+---
 
 ## Set up and try a task
 
-1. **Install and launch Relay.** Run the verified installer under your regular Windows user (the setup wizard supports 8 languages) and open Agent Relay from Start. Open a fresh Codex chat so Codex loads the installed Relay instructions.
-2. **Connect your Google account.** Open **Accounts**, enter a local label, and click **Add account**. Finish the official browser sign-in (`agy`) and activate the account in Relay. Open **Diagnostics** in the header anytime to verify Codex, `agy`, and model readiness.
-3. **Choose when to delegate.** Keep **Normal** mode (single executor) for your first run, then pick a threshold in the header:
-   - **Off** — disables external execution.
-   - **Selective** — only straightforward, mechanical edits.
-   - **Balanced** — lets Codex delegate larger, self-contained tasks with clear checks.
-   - **Active** — encourages Codex to delegate eligible sub-tasks more often.
-4. **Open a new Codex chat in your practice repository.** Ask for a small scoped change with a deterministic check. If Codex reports that Relay needs trust for the folder, review the path and approve trust once. Leave workspace Auto-approve unchecked during the trial.
-5. **Retrieve and review the result in the same chat.** When a report is ready, click **Open Codex chat** (or follow **How to review**) and ask Codex to pick up the report, inspect the diff, and run the checks. Details distinguish clipboard copy, Codex receipt, and review start.
+Once an account is added and Codex integration is ready, **Home** stays focused on **Chat bridge** and **Delegation**. Up top are three permanent nav items (**Tasks & reports**, **Diagnostics**, **Settings**, plus an update action when an update is available); on **Tasks & reports**, the dot shows confirmed active Hydrogen work and the number shows how many reports are waiting for review:
 
-For a quick trial, commit three shuffled text files in `samples/` (lowercase names, one per line) and ask Codex:
+![Agent Relay 0.5.27 Home screen (Dark)](../images/overview.en.png)
+![Agent Relay 0.5.27 Home screen (Light)](../images/overview-light.en.png)
 
-> Assess whether to use Agent Relay to sort each text file in `samples/` alphabetically. Allow edits only to those files. If you delegate, retrieve the report in this chat and independently check that each list is sorted and contains exactly the same entries as before.
+1. Choose a delegation threshold on the **Delegation** segmented control: **Off**, **Selective**, **Balanced**, or **Active**.
+2. Expand **Delegation options** to inspect the active account’s quota/readiness or adjust **Hydrogen effort**: **Auto** selects `Low`, `Medium`, or `High` per task, while **XHigh** is available as an explicit user choice.
+3. Grant folder trust when prompted (or allow an existing Auto-approve rule) before Relay launches `agy` in a workspace (Antigravity Desktop can stay closed during background delegation).
+4. Create a fresh test folder, place two small text files inside a `samples/` subfolder, and run this practice prompt in Codex inside that test folder:
 
-*(Codex may still handle trivial tasks directly if delegation overhead outweighs the work.)*
+```text
+Use Agent Relay for this practice task. Have the executor sort each text file in samples/ alphabetically, with edits limited to those files. Retrieve the report in this chat and independently verify that every list is sorted and contains exactly the same entries as before. If you cannot delegate, explain why.
+```
 
-### Choose Hydrogen’s effort
+5. Follow 5-stage progress under **Tasks & reports**. **Report ready** means the report is available for review—Codex still inspects the diff and tests independently before accepting. **Open Codex chat** is available when the attempt’s source chat is known.
 
-Relay defaults to **High** (`Hydrogen High`). You can pin **Low**, **Medium**, **High**, or **XHigh** in the header bar, or choose **Auto** so Codex selects **Low**, **Medium**, or **High** per task (defaulting to **High** when unspecified; **XHigh** is always manual). Effort applies to new tasks and controls how deeply Hydrogen works, while the delegation threshold controls when Codex considers handing a task off.
+![Tasks and reports screen — ready for independent verification in Codex](../images/report-ready.en.png)
+
+---
 
 ## Connect Codex and Antigravity Desktop
 
-Use the built-in chat bridge whenever you want direct two-way communication between open chats in both apps:
+If you want two live interactive conversations linked directly—instead of or alongside background `agy` runs—use **Chat bridge** right on **Home** (`0.5.27` moved setup out of a separate modal into an adaptive inline editor):
 
-1. Open both **Codex** and **Antigravity Desktop**. In Relay’s header, click **Antigravity chat** (or **Connect Antigravity** on the home screen) and enable the integration.
-2. Bind your **Antigravity chat** in the unified pair window — the single search box accepts a chat title, project name, thread/conversation link, or full UUID. Optionally bind a **Codex chat** right below it for reverse messages and replies.
-3. Ask an agent to pass a report, reply, or explicit work request (`codex-send-user-request`). When you ask Codex to do work from Antigravity, Relay can verify your original user message separately from the agent’s summary.
-4. Track delivery under **Last message**. *Accepted into Codex queue* means the queue received the entry; *Confirmed delivery* verifies it appeared in destination history; replies sent back to Antigravity track their own return delivery status, with a **Check delivery** button for manual re-verification.
+1. Open **Antigravity Desktop** and connect it in Relay (**Connect Antigravity**).
+2. Choose the target Antigravity chat (sufficient on its own for **Codex → Antigravity**).
+3. If needed for **Antigravity → Codex** and returning replies, bind the Codex chat as well.
+4. Send a short test message and wait for **Confirmed delivery**.
 
-![The Antigravity and Codex chat selection and last-message receipt in Relay](../images/chat.en.png)
+- **Both sides of the bridge:** Relay serves the Codex side locally via `codex app-server` (without opening a separate console window) and serves the Antigravity side through Relay’s component inside Antigravity Desktop.
+- **Confirmed receipts & long replies:** **Confirmed delivery** verifies that the message appeared in target chat history. Starting in `0.5.26`, when a Codex reply exceeds the inline limit, Relay saves it to a local Markdown file and delivers that file path, which opens directly on the same PC.
 
-## Language and theme
+![Inline Chat bridge editor and confirmed delivery on Home](../images/chat.en.png)
 
-Open **Settings → Appearance and language**. **System**, **Light**, and **Dark** themes apply immediately. Click **Change language → Save and restart** to follow your Windows display language or choose any of the eight supported languages: English, Russian, German, Spanish, French, Brazilian Portuguese, Simplified Chinese, and Japanese. Date and number formatting continues to follow your Windows regional settings.
+---
 
-![Display language choices in Agent Relay](../images/language.en.png)
+## Settings, zoom & languages
 
-## Paired mode and local data
+Open **Settings** from the header to configure:
 
-- **Paired** mode is optional (**Settings → Execution mode → Set up second executor**): configure a second existing standard Windows user and click **Verify access** before **Save**. Both profiles must run the same Relay build and have working `agy` access. Relay requires explicit approval before creating derived working copies of trusted workspaces; once a task finishes, its finished report frees the executor slot for the next task while awaiting review.
-- **Local storage:** Settings, workspace trust, handoff tickets, reports, and diagnostics remain on your PC under `%LOCALAPPDATA%\AgentRelay`. Google OAuth credentials managed by Relay are stored in Windows Credential Manager. Only the task brief and declared workspace files are shared with the executor during delegation.
+- **Mode:** switch between **Normal** and **Paired** workflow emphasis.
+- **Theme:** instant **System**, **Light**, or **Dark** appearance without restarting.
+- **Language:** 8 built-in UI & installer languages plus **Windows default**.
+- **Persistent zoom (`0.5.27`):** Press `Ctrl +`, `Ctrl -`, or `Ctrl 0` anywhere in Relay to scale windows comfortably; your zoom level persists across launches.
+- **Updates:** inspect the installed version (`0.5.27`) and check for SHA-256 verified updates from `korzhy/agent-relay-downloads`.
 
-## Update Relay
+![Agent Relay 0.5.27 Settings screen in Light theme](../images/settings.en.png)
+![Language selector showing 8 built-in languages plus Windows default](../images/language.en.png)
 
-Open **Settings → Updates** to inspect your current build and run **Check for updates** (available even with background checks disabled). When a release appears, click **Update** in Settings or the header to download, verify SHA-256, install, and restart. If an executor task is active, wait for it to finish and click **Update** again.
+---
 
-To update manually, run the verified latest installer under the same Windows user (if using **Paired** mode, update both profiles to the same build). After updating or repairing integration, open a new Codex chat so Codex picks up refreshed instructions.
+## Data boundaries & troubleshooting
 
-## Troubleshooting
-
-| Symptom | What to check |
-| --- | --- |
-| Relay cannot find Codex or `agy` | Open **Diagnostics → Readiness**, fix missing tools under the same Windows user running Relay, and click **Refresh data**. Confirm `agy --version` works inside a fresh Codex terminal. |
-| Codex never considers a handoff | Open a new chat, verify delegation is not **Off**, confirm workspace trust, and give clear scope and verification steps. If integration is missing, click **Repair Codex integration** in **Diagnostics** and open a new chat. |
-| Account cannot run a task | In **Accounts**, verify an active eligible account and quota timestamp. Select the row and click **Refresh quota** if stale, and confirm `agy models` lists the selected model. |
-| Chat message stays *Accepted into Codex queue* | Open or focus the bound thread in the **Codex** app so Codex consumes its queue, and confirm your Codex CLI supports the chat queue feature. |
-| *Could not verify chat history yet* on receipt | Ensure Antigravity Desktop has opened the bound chat under the same Windows user and isn’t locking the history file, then click **Check delivery** in **Antigravity chat**. |
-| Report is ready while Codex is idle | Click **Open Codex chat** (or **How to review**) and ask Codex to pick up the report from Agent Relay. |
-| Attempt ended without a validated report | Ask Codex to inspect diagnostics and any retained partial changes before retrying. Version-specific notes live on the [releases page](https://github.com/korzhy/agent-relay-downloads/releases). |
-
-The downloads repository has no public issue tracker yet. When sharing a bug report privately, include your Relay and Windows versions, the failing step, and a short redacted error message (keep account details, local paths, repository contents, and full logs private).
+- **Local storage vs. model providers:** Agent Relay has no cloud backend or telemetry server. Local diagnostics and settings live under `%LOCALAPPDATA%\AgentRelay`, per-project task state lives in `.agent-relay`, and Google OAuth credentials stay in Windows Credential Manager. Prompts, files read by `agy`, and messages from linked chats may be processed by model providers as used.
+- **When something blocks execution:** Open **Diagnostics** from the header to inspect `agy` / `codex` availability and environment status; if a bridge connection does not wake up after updating, restart Antigravity Desktop.

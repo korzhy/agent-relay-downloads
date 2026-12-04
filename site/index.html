@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Relay — Background Gemini Delegation &amp; Codex ⇄ Antigravity Chat Bridge for Windows</title>
+  <meta name="description" content="A local Windows companion for Codex: hand off bounded tasks to Gemini (agy) in the background with quota rotation, and bridge live Codex and Antigravity Desktop chats directly.">
+  <link rel="icon" href="assets/agent-relay.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="assets/agent-relay.svg" alt="Agent Relay icon">
+        <span>Agent Relay</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#workflows">Two workflows</a>
+        <a class="nav-link" href="#whats-new">In v0.5.27</a>
+        <a class="nav-link" href="#control">Control &amp; data</a>
+        <a class="nav-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.md">Quick start ↗</a>
+        <a class="nav-link" href="https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27">v0.5.27 Release ↗</a>
+      </nav>
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="active" href="./">EN</a>
+          <a href="./ru/">RU</a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://github.com/korzhy/agent-relay-downloads/releases/download/v0.5.27/AgentRelaySetup-x64.exe">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Windows 10/11 x64 · Per-user · v0.5.27</span>
+          </div>
+          <h1>Delegate bounded tasks to Gemini. Keep Codex and your code in charge.</h1>
+          <p class="hero-sub">
+            A local Windows companion for Codex: run self-contained tasks in <code>agy</code> in the background with automatic Google account rotation, and link open Codex and Antigravity Desktop chats directly. Completed reports return to Codex as a basis for independent review.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/korzhy/agent-relay-downloads/releases/download/v0.5.27/AgentRelaySetup-x64.exe">Download v0.5.27 (.exe)</a>
+            <a class="btn btn-secondary" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.md#verify-the-installer">Quick start &amp; SHA-256 →</a>
+            <a class="btn btn-ghost" href="https://github.com/korzhy/agent-relay-downloads">GitHub repo ↗</a>
+          </div>
+          <div class="hero-meta">
+            <span>.NET 8 bundled</span>
+            <span>No admin rights required</span>
+            <span>8 built-in languages</span>
+            <span>Ctrl +/- zoom</span>
+          </div>
+        </div>
+
+        <div class="stage-card" data-stage>
+          <div class="stage-tabs" role="tablist" aria-label="Application screens">
+            <button class="stage-tab active" type="button" role="tab" aria-selected="true"
+                    data-shot="assets/overview.en.png"
+                    data-caption="Home screen (v0.5.27): Chat bridge, Delegation, active-work dot, and review-queue counter in the header."
+                    data-alt="Agent Relay 0.5.27 Home screen with Chat bridge, Delegation controls, and review-queue badge">Home</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false"
+                    data-shot="assets/first-run.en.png"
+                    data-caption="First launch: clear Connect Antigravity and Add account entry buttons."
+                    data-alt="Agent Relay 0.5.27 first-run state with Connect Antigravity and Add account actions">First launch</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false"
+                    data-shot="assets/report-ready.en.png"
+                    data-caption="Tasks &amp; reports: 5-step tracking and Ready for independent verification in Codex."
+                    data-alt="Agent Relay 0.5.27 Tasks and reports screen ready for independent verification in Codex">Task report</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false"
+                    data-shot="assets/chat.en.png"
+                    data-caption="Inline Chat bridge configuration: unified search and confirmed delivery receipts."
+                    data-alt="Agent Relay 0.5.27 inline Chat bridge configuration and confirmed delivery receipt">Chat bridge</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false"
+                    data-shot="assets/accounts.en.png"
+                    data-caption="Managed Gemini accounts with browser sign-in and 5h/7d quota rotation."
+                    data-alt="Agent Relay 0.5.27 Accounts window with 5h and 7d quota indicators (synthetic sample profile)">Accounts</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false"
+                    data-shot="assets/settings.en.png"
+                    data-caption="Settings: Normal/Paired mode, Light/Dark themes, 8 languages, and verified updates."
+                    data-alt="Agent Relay 0.5.27 Settings screen in Light theme">Settings</button>
+          </div>
+          <button class="stage-frame" type="button" data-zoomable data-zoom-prefix="Enlarge screenshot"
+                  aria-label="Enlarge screenshot: Agent Relay 0.5.27 Home screen with Chat bridge, Delegation controls, and review-queue badge"
+                  title="Click or press Enter to enlarge">
+            <img data-stage-img src="assets/overview.en.png" alt="Agent Relay 0.5.27 Home screen with Chat bridge, Delegation controls, and review-queue badge">
+          </button>
+          <div class="stage-caption">
+            <span data-stage-caption>Home screen (v0.5.27): Chat bridge, Delegation, active-work dot, and review-queue counter in the header.</span>
+            <span>Synthetic sample profile · Click to zoom</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflows">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Two ways to start</div>
+          <h2>Pick background execution or direct chat linking</h2>
+          <p>Use one workflow or both together. Each has its own clear entry card right on the Home screen.</p>
+        </div>
+
+        <div class="two-col">
+          <article class="workflow-card">
+            <span class="workflow-badge">1 · Background delegation (Codex → agy)</span>
+            <h3>Hand off scoped tasks without leaving Codex</h3>
+            <p>
+              While you keep working on your main problem in Codex, Relay starts <code>agy</code> in the background (Antigravity Desktop can stay closed) and tracks each attempt through five stages until a report is ready.
+            </p>
+            <ul class="workflow-list">
+              <li><strong>Threshold &amp; Hydrogen effort:</strong> pick Off, Selective, Balanced, or Active on Home; <code>Auto</code> chooses Low, Medium, or High per task, while <code>XHigh</code> is an explicit choice (requires an eligible PRO or ULTRA plan).</li>
+              <li><strong>Live quota check &amp; rotation:</strong> UI displays the latest timestamped <code>5h</code>/<code>7d</code> snapshot; before launch, Relay refreshes the active account’s quota data and checks eligible backups if needed.</li>
+              <li><strong>Ready for independent verification:</strong> “Report ready” means the report is available for review—Codex still inspects the diff and tests before accepting, with <em>Open Codex chat</em> available when the source chat is known.</li>
+            </ul>
+            <a class="card-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.md#set-up-and-try-a-task">Set up &amp; try a practice task →</a>
+            <button class="workflow-shot" type="button" data-zoomable aria-label="Enlarge screenshot: Tasks and reports screen ready for independent verification in Codex" title="Click or press Enter to enlarge">
+              <img src="assets/report-ready.en.png" alt="Tasks and reports screen ready for independent verification in Codex">
+            </button>
+          </article>
+
+          <article class="workflow-card">
+            <span class="workflow-badge">2 · Direct chat bridge (Codex ⇄ Antigravity)</span>
+            <h3>Connect two open conversations directly</h3>
+            <p>
+              When you want an open Codex thread and an open Antigravity Desktop chat to exchange prompts and replies directly—with no manual copy-pasting.
+            </p>
+            <ul class="workflow-list">
+              <li><strong>Inline pair setup:</strong> bind an Antigravity chat for <code>Codex → Antigravity</code>; bind Codex as well for <code>Antigravity → Codex</code> and replies. Powered locally by <code>codex app-server</code> and Relay’s component inside Antigravity Desktop.</li>
+              <li><strong>History-checked receipts:</strong> “Confirmed delivery” verifies that the message appeared in the target chat history.</li>
+              <li><strong>Long replies intact:</strong> since 0.5.26, replies exceeding the inline limit save to local Markdown and deliver the file path, which opens directly on the same PC.</li>
+            </ul>
+            <a class="card-link" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.md#connect-codex-and-antigravity-desktop">Connect Codex and Antigravity Desktop →</a>
+            <button class="workflow-shot" type="button" data-zoomable aria-label="Enlarge screenshot: Inline Chat bridge setup showing Antigravity and Codex slots, adaptive picker, and confirmed delivery" title="Click or press Enter to enlarge">
+              <img src="assets/chat.en.png" alt="Inline Chat bridge setup showing Antigravity and Codex slots, adaptive picker, and confirmed delivery">
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="whats-new">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">What’s new in 0.5.27</div>
+          <h2>Calmer Home layout, browser sign-in, and persistent zoom</h2>
+          <p>Focused desktop polish building on 0.5.26’s long-reply Markdown delivery, adding uncertain-delivery recovery and clearer warnings in 0.5.27.</p>
+        </div>
+        <div class="four-grid">
+          <div class="mini-card">
+            <h3>3-item header &amp; clean Home</h3>
+            <p>Three permanent nav items sit up top (plus an update action when available). On Tasks &amp; reports, the dot shows active Hydrogen work and the count shows reports waiting for review.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Browser-first OAuth</h3>
+            <p><strong>Add account</strong> opens browser sign-in through <code>agy</code> when supported by your installed CLI; <strong>Add with code</strong> remains available separately.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Persistent Ctrl +/- zoom</h3>
+            <p>Scale all Relay windows comfortably with <code>Ctrl +</code>, <code>Ctrl -</code>, and <code>Ctrl 0</code>; zoom preferences persist across launches.</p>
+          </div>
+          <div class="mini-card">
+            <h3>8 languages &amp; 3 themes</h3>
+            <p>Instant System, Light, and Dark themes plus 8 localized languages across both the WPF app and Inno Setup installer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="control">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Control &amp; data boundaries</div>
+          <h2>Clear local ownership, zero Relay backend</h2>
+          <p>Exact boundaries of what runs locally on Windows and what reaches external model providers.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3>Explicit folder trust &amp; Codex oversight</h3>
+            <p>Relay requires explicit per-workspace trust (or an existing Auto-approve rule) before launching <code>agy</code>. Codex inspects the resulting diff and decides integration. For the bridge, <code>codex app-server</code> handles the Codex side without a console window alongside Relay’s Antigravity Desktop component.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Honest local storage vs. model providers</h3>
+            <p>Relay has no cloud backend or telemetry server: local diagnostics stay in <code>%LOCALAPPDATA%\AgentRelay</code>, task files in project <code>.agent-relay</code>, and Google OAuth tokens in Windows Credential Manager. Prompts, files read by <code>agy</code>, and messages from linked chats may be processed by model providers as used.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Live quota checks &amp; budget rotation</h3>
+            <p>Relay displays the latest timestamped <code>5h</code> / <code>7d</code> snapshot and refreshes active-account quota data right before launch, checking eligible backups within the retry budget when needed.</p>
+          </div>
+          <div class="trust-card">
+            <h3>SHA-256 verified downloads &amp; updates</h3>
+            <p>The installer is currently unsigned (Windows SmartScreen may prompt). Every release includes a matching <code>.sha256</code> file, and built-in updates verify SHA-256 both on download and before launching the installer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Ready to try Agent Relay 0.5.27?</h2>
+            <p>Per-user Windows x64 installation with .NET 8 included. Verify the SHA-256 checksum and follow the 5-minute walkthrough.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://github.com/korzhy/agent-relay-downloads/releases/download/v0.5.27/AgentRelaySetup-x64.exe">Download AgentRelaySetup-x64.exe</a>
+            <a class="btn btn-secondary" href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.md">Read Quick Start Guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Agent Relay · Windows 10/11 x64 · Local-first coordinator for Codex &amp; Gemini</span>
+      <div class="footer-links">
+        <a href="https://github.com/korzhy/agent-relay-downloads">Repository</a>
+        <a href="https://github.com/korzhy/agent-relay-downloads/releases/tag/v0.5.27">v0.5.27 Release</a>
+        <a href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.md">English Guide</a>
+        <a href="https://github.com/korzhy/agent-relay-downloads/blob/main/docs/guide.ru.md">Руководство (RU)</a>
+        <a href="./ru/">Русская версия</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
