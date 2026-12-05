@@ -2,7 +2,7 @@
 
 Продолжайте работу в Codex, пока Gemini выполняет отдельную задачу, или свяжите чаты Codex и Antigravity Desktop напрямую. Agent Relay работает на Windows 10/11 x64.
 
-**[Скачать для Windows](https://github.com/korzhy/agent-relay-downloads/releases/latest/download/AgentRelaySetup-x64.exe)** · [Быстрый старт](docs/guide.ru.md) · [Витрина](https://korzhy.github.io/agent-relay-downloads/ru/) · [English](README.md)
+**[Скачать для Windows](https://github.com/korzhy/agent-relay-downloads/releases/latest/download/AgentRelaySetup-x64.exe)** · [Быстрый старт](docs/guide.ru.md) · [Витрина](https://korzhy.github.io/agentrelay/ru/) · [English](README.md)
 
 ## Что можно сделать
 
