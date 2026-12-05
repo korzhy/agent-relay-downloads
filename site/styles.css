@@ -1,36 +1,22 @@
 :root {
-  color-scheme: dark;
-  --page: #111515;
-  --surface: #181e1e;
-  --ink: #edf2ef;
-  --body: #bac6c2;
-  --muted: #9daea7;
-  --rule: #36413e;
-  --accent: #73e5b9;
-  --accent-hover: #a4f0d2;
-  --on-accent: #10251c;
-  --media-backdrop: #141a1d;
-  --lightbox-backdrop: rgba(8, 12, 12, .94);
+  color-scheme: light dark;
+  --page: light-dark(#f7faf8, #111515);
+  --surface: light-dark(#ebf2ee, #181e1e);
+  --ink: light-dark(#172620, #edf2ef);
+  --body: light-dark(#364d42, #bac6c2);
+  --muted: light-dark(#4b6659, #9daea7);
+  --rule: light-dark(#a8bcb2, #36413e);
+  --accent: light-dark(#076546, #73e5b9);
+  --accent-hover: light-dark(#064e38, #a4f0d2);
+  --on-accent: light-dark(#ffffff, #10251c);
+  --media-backdrop: light-dark(#e0ebe5, #141a1d);
+  --lightbox-backdrop: light-dark(rgba(247, 250, 248, .97), rgba(8, 12, 12, .94));
   --header-height: 65px;
   --measure: 1184px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --page: #f7faf8;
-    --surface: #ebf2ee;
-    --ink: #172620;
-    --body: #364d42;
-    --muted: #4b6659;
-    --rule: #a8bcb2;
-    --accent: #076546;
-    --accent-hover: #064e38;
-    --on-accent: #ffffff;
-    --media-backdrop: #e0ebe5;
-    --lightbox-backdrop: rgba(247, 250, 248, .97);
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -75,7 +61,8 @@ button { font: inherit; }
 .header-right { gap: 24px; }
 .nav-links { gap: 26px; }
 .lang-switch { gap: 10px; }
-.footer-inner { justify-content: space-between; gap: 16px; }
+.footer-inner { flex-wrap: wrap; gap: 4px 12px; }
+.footer-inner > a { margin-inline-start: auto; }
 
 .brand,
 .nav-links a,
@@ -403,3 +390,18 @@ h3 { font-weight: 650; line-height: 1.22; letter-spacing: -.018em; }
   .header-right, .lang-switch { gap: 7px; }
   .hero-actions { gap: 6px 12px; }
 }
+
+.theme-toggle:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { color: var(--ink); }
