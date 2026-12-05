@@ -7,11 +7,12 @@
   <meta name="description" content="Delegate tasks from Codex to Gemini in the background, or connect Codex and Antigravity Desktop chats.">
   <link rel="icon" href="assets/agent-relay.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="language.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html?lang=en">
         <img src="assets/agent-relay.svg" alt="" width="34" height="34">
         <span>Agent Relay</span>
       </a>
@@ -22,8 +23,8 @@
       </nav>
       <div class="header-right">
         <div class="lang-switch" role="group" aria-label="Language">
-          <a lang="en" href="index.html" aria-current="page">EN</a>
-          <a lang="ru" href="ru/index.html">RU</a>
+          <a lang="en" href="index.html?lang=en" aria-current="page" data-language="en">EN</a>
+          <a lang="ru" href="ru/index.html" data-language="ru">RU</a>
         </div>
         <a class="header-download" href="#install">Download <span aria-hidden="true">↓</span></a>
       </div>

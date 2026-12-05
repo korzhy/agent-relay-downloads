@@ -8,8 +8,28 @@
   --rule: #36413e;
   --accent: #73e5b9;
   --accent-hover: #a4f0d2;
+  --on-accent: #10251c;
+  --media-backdrop: #141a1d;
+  --lightbox-backdrop: rgba(8, 12, 12, .94);
   --header-height: 65px;
   --measure: 1184px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --page: #f7faf8;
+    --surface: #ebf2ee;
+    --ink: #172620;
+    --body: #364d42;
+    --muted: #4b6659;
+    --rule: #a8bcb2;
+    --accent: #076546;
+    --accent-hover: #064e38;
+    --on-accent: #ffffff;
+    --media-backdrop: #e0ebe5;
+    --lightbox-backdrop: rgba(247, 250, 248, .97);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -126,7 +146,7 @@ h1 {
   padding: 9px 14px;
   border-radius: 5px;
   background: var(--accent);
-  color: #10251c;
+  color: var(--on-accent);
   text-decoration: none;
 }
 
@@ -143,7 +163,7 @@ h1 {
   border: 1px solid var(--rule);
   border-radius: 7px;
   color: inherit;
-  background: #141a1d;
+  background: var(--media-backdrop);
   cursor: zoom-in;
 }
 
@@ -303,7 +323,7 @@ h3 { font-weight: 650; line-height: 1.22; letter-spacing: -.018em; }
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(8, 12, 12, .94);
+  background: var(--lightbox-backdrop);
 }
 
 .lightbox-inner {
